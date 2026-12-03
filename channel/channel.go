@@ -1,4 +1,4 @@
-// Package channel relie un agent aux messageries : WhatsApp, Telegram, web,
+// Package channel relie un agent aux messageries : Telegram, web,
 // e-mail, Slack…
 //
 // Un adaptateur ne fait que traduire : il reçoit les messages de sa

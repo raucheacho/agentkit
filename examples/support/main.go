@@ -6,7 +6,6 @@
 // pas de planification par l'agent : seulement des outils métier.
 //
 //	AGENTKIT_MODEL=llama3.1:8b go run ./examples/support
-//	WHATSAPP_URL=… WHATSAPP_KEY=… WHATSAPP_SECRET=…   # facultatif : WhatsApp
 //
 // Web : POST /web/messages {"chat_id":"client1","text":"…"}, GET /web/events?chat_id=client1.
 // Responsable : GET /admin/requests, POST /admin/requests/{id}/approve… (ADMIN_TOKEN).
@@ -25,7 +24,6 @@ import (
 	"github.com/raucheacho/agentkit/agent"
 	"github.com/raucheacho/agentkit/channel"
 	"github.com/raucheacho/agentkit/channel/web"
-	"github.com/raucheacho/agentkit/channel/whatsapp"
 	"github.com/raucheacho/agentkit/examples/internal/setup"
 	"github.com/raucheacho/agentkit/kit"
 	"github.com/raucheacho/agentkit/session"
@@ -47,11 +45,6 @@ func run(ctx context.Context) error {
 
 	webCh := web.New(web.Config{})
 	channels := []channel.Adapter{webCh}
-	var wa *whatsapp.WhatsApp
-	if u := os.Getenv("WHATSAPP_URL"); u != "" {
-		wa = whatsapp.New(whatsapp.Config{BaseURL: u, APIKey: os.Getenv("WHATSAPP_KEY"), WebhookSecret: os.Getenv("WHATSAPP_SECRET")})
-		channels = append(channels, wa)
-	}
 
 	k, err := kit.New(ctx, kit.Config{
 		Provider: provider, DB: db,
@@ -92,9 +85,6 @@ func run(ctx context.Context) error {
 
 	mux := http.NewServeMux()
 	mux.Handle("/web/", http.StripPrefix("/web", webCh.Handler()))
-	if wa != nil {
-		mux.Handle("POST /whatsapp/webhook", wa.Handler())
-	}
 	mux.Handle("/admin/", http.StripPrefix("/admin", k.Admin(setup.AdminToken())))
 	return setup.Serve(ctx, setup.Env("AGENTKIT_ADDR", ":8080"), mux, k.Run)
 }

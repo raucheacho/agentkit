@@ -7,7 +7,7 @@
 | Phase | Contenu | Commit |
 |---|---|---|
 | 1 | Noyau : `llm`, `llm/openai`, `tool`, `agent`, `prompt`, `session` (+ SQLite), règle d'import | `nouveau noyau v0.2` |
-| 2 | `turn`, `runner`, `channel` + gateway + reprise en main ; web, Telegram, WhatsApp | `tours, runner et canaux` |
+| 2 | `turn`, `runner`, `channel` + gateway + reprise en main ; web, Telegram (WhatsApp retiré, ADR-029) | `tours, runner et canaux` |
 | 3 | `trust` : politique, demandes liées aux arguments, exécution unique, reprise, `ask_human` | `porte de confiance` |
 | 4 | `delegate` : sous-agents en parallèle, tâches de fond durables | `sous-agents et tâches de fond` |
 | 5 | `memory`, notes, `history_search`, `skills`, compression, embeddings, `contrib/vectix` | `mémoire, skills et compression` |

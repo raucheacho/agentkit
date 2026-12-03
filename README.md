@@ -3,7 +3,7 @@
 Framework Go pour construire **n'importe quel agent** — assistant personnel proactif, agent de support multi-clients, agent qui travaille dans son propre ordinateur — sans réécrire la boucle, les canaux, la mémoire ni la sécurité. Bibliothèque standard seulement ; tout l'état tient dans une base SQLite.
 
 - **La boucle** (`agent`) : outils typés, prompt figé pour le cache du fournisseur, contenu non fiable délimité, réparation des appels des petits modèles, compression de l'historique.
-- **Le runtime** (`turn`, `runner`, `channel`) : tout est un tour durable ; web, Telegram, WhatsApp ; reprise en main par un humain.
+- **Le runtime** (`turn`, `runner`, `channel`) : tout est un tour durable ; web, Telegram ; reprise en main par un humain.
 - **La confiance** (`trust`) : une seule porte ; une action sensible est validée par un humain, liée à ses arguments exacts, exécutée une seule fois.
 - **Les capacités** : mémoire et recherche hybride (`memory`), skills (`skills`), sous-agents et tâches de fond (`delegate`), planification (`schedule`), proactivité (`observe`), ordinateur isolé (`computer`), MCP (`mcp`).
 - **L'observabilité** (`event`) : trace, tableau de bord en direct, coûts par session et par modèle.

@@ -107,7 +107,6 @@ La boucle.
 |---|---|---|
 | **channel/web** | `web.New(Config{Name, Identify, Backlog, KeepAlive})` | `POST /messages`, `GET /events` (SSE, rattrapage `Last-Event-ID`) |
 | **channel/telegram** | `telegram.New(Config{Token, AllowFrom, …})` | attente longue, HTML avec repli, jeton jamais dans une erreur, 401/409 arrêtent le canal |
-| **channel/whatsapp** | `whatsapp.New(Config{BaseURL, APIKey, WebhookSecret, Name, HTTPClient})` | webhook signé HMAC (`Handler`), API REST |
 | **channel/sqlite** | `NewHolds(ctx, db, préfixe)` | reprises en main durables |
 
 ## trust — noyau

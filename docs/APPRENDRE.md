@@ -132,7 +132,7 @@ On suit une seule histoire, du message du client jusqu'à la confirmation, dans 
 ### Étape 1 — Le message arrive par un canal
 Le client écrit sur le site : `POST /web/messages {"chat_id":"client1","text":"Je voudrais 2 bougies B-01…"}`.
 - `channel/web/web.go` (`Handler`, route `POST /messages`) transforme la requête en `channel.Message` et appelle le **sink** du gateway.
-- Un canal ne fait que ça : recevoir et envoyer. Telegram (`channel/telegram`) et WhatsApp (`channel/whatsapp`) ont exactement la même forme (`channel.Adapter`).
+- Un canal ne fait que ça : recevoir et envoyer. Telegram (`channel/telegram`) et le web (`channel/web`) ont exactement la même forme (`channel.Adapter`).
 
 ### Étape 2 — Le gateway en fait un tour
 `channel/gateway.go`, méthode `receive` :
@@ -314,7 +314,7 @@ C'est le défaut le plus courant des petits modèles. Regarde dans `agentkit_mes
 |---|---|
 | **Agent** | un modèle dans une boucle, avec des outils (`agent.Agent`) |
 | **Appel d'outil** | demande du modèle d'exécuter un outil (`llm.ToolCall`) |
-| **Canal** | une messagerie (web, Telegram, WhatsApp) : `channel.Adapter` |
+| **Canal** | une messagerie (web, Telegram) : `channel.Adapter` |
 | **Compression** | résumé + archivage du début de l'historique (`agent.Compaction`) |
 | **Conversation** | qui, où et pour quoi un outil agit (`tool.Conversation`, dans le `context`) |
 | **Demande** | action ou question en attente d'un humain (`trust.Request`) |

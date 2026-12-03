@@ -8,7 +8,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 
 ```
   Telegram ─┐                                   ┌─► modèle (llm/openai : OpenAI, Groq, Ollama…)
-  WhatsApp ─┼─► channel.Gateway ─► turn.Queue ─► runner ─► agent (boucle)
+            ├─► channel.Gateway ─► turn.Queue ─► runner ─► agent (boucle)
   Web (SSE)─┘        ▲                 ▲  ▲                   │
                      │  schedule ──────┘  │                   ├─► outils ─► trust (porte unique)
                      │  observe ──────────┤                   │        └─► métier, mémoire, skills,
@@ -28,7 +28,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 | `session/` | historique en ajout seul, compression (archivage + résumé), recherche ; `session/sqlite` |
 | `turn/` | le tour et la file durable ; `turn/sqlite`, `turn/turntest` (contrat) |
 | `runner/` | exécute la file : une session à la fois, sessions en parallèle, Stop, steering, reprise en main, silence |
-| `channel/` | interface des canaux et `Gateway` ; `channel/web`, `channel/telegram`, `channel/whatsapp`, `channel/sqlite` (reprises en main) |
+| `channel/` | interface des canaux et `Gateway` ; `channel/web`, `channel/telegram`, `channel/sqlite` (reprises en main) |
 | `trust/` | la porte : politique, demandes liées aux arguments, exécution unique, reprise, `ask_human` ; `trust/sqlite`, `trust/trusttest` |
 | `delegate/` | sous-agents en parallèle et tâches de fond ; `delegate/sqlite`, `delegate/delegatetest` |
 | `memory/` | fournisseurs de mémoire à cycle de vie, `history_search` ; `memory/notes` (+ `sqlite`, `notestest`) ; `memory/markdown` (USER.md, MEMORY.md, rêve) |

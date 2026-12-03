@@ -90,6 +90,5 @@ L'en-tête `X-Admin-User` nomme la personne qui décide (enregistrée dans `Deci
 | `AGENTKIT_FEEDS` | assistant | — | flux RSS/Atom surveillés (séparés par des espaces) |
 | `AGENTKIT_MCP` | assistant | — | serveur MCP : `nom commande arg…` |
 | `TELEGRAM_TOKEN`, `TELEGRAM_OWNER` | assistant | — | Telegram ; identifiant du propriétaire (seul autorisé) |
-| `WHATSAPP_URL`, `WHATSAPP_KEY`, `WHATSAPP_SECRET` | support | — | passerelle WhatsApp ; webhook sur `POST /whatsapp/webhook` |
 
 Les routes web des exemples : `POST /web/messages {"chat_id":"…","text":"…"}` et `GET /web/events?chat_id=…` (SSE).

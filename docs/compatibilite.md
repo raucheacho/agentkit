@@ -21,7 +21,6 @@ Pour les petits modèles (≤ 8B), activer `ParseInlineTools` et limiter le nomb
 |---|---|---|---|
 | Web | `POST /messages` | SSE `GET /events`, rattrapage après coupure | identification par `chat_id` ou fonction `Identify` |
 | Telegram | API Bot, attente longue | HTML (repli texte), découpe à 3 800 caractères | liste d'expéditeurs autorisés ; « en train d'écrire » |
-| WhatsApp | webhook signé (HMAC) | API REST d'une passerelle | « en train d'écrire » ; messages pris en main côté passerelle ignorés |
 
 ## Systèmes
 
