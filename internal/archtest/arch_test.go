@@ -22,7 +22,7 @@ const module = "github.com/raucheacho/agentkit"
 var core = map[string]bool{
 	"llm": true, "tool": true, "session": true, "prompt": true, "agent": true,
 	"turn": true, "runner": true, "channel": true, "trust": true, "delegate": true,
-	"memory": true, "memory/notes": true, "skills": true, "schedule": true, "observe": true,
+	"memory": true, "memory/notes": true, "memory/markdown": true, "skills": true, "schedule": true, "observe": true,
 	"mcp": true, "event": true, "computer": true,
 }
 

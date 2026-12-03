@@ -31,7 +31,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 | `channel/` | interface des canaux et `Gateway` ; `channel/web`, `channel/telegram`, `channel/whatsapp`, `channel/sqlite` (reprises en main) |
 | `trust/` | la porte : politique, demandes liées aux arguments, exécution unique, reprise, `ask_human` ; `trust/sqlite`, `trust/trusttest` |
 | `delegate/` | sous-agents en parallèle et tâches de fond ; `delegate/sqlite`, `delegate/delegatetest` |
-| `memory/` | fournisseurs de mémoire à cycle de vie, `history_search` ; `memory/notes` (+ `sqlite`, `notestest`) |
+| `memory/` | fournisseurs de mémoire à cycle de vie, `history_search` ; `memory/notes` (+ `sqlite`, `notestest`) ; `memory/markdown` (USER.md, MEMORY.md, rêve) |
 | `skills/` | skills `SKILL.md` : index, `skill_view`, `skill_save` |
 | `schedule/` | planification (every, cron, date) ; `schedule/sqlite`, `schedule/scheduletest` |
 | `observe/` | proactivité : sources, dédoublonnage, regroupement, heures calmes ; `observe/sqlite`, `observe/observetest` |
@@ -43,7 +43,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 | `examples/` | `cli` (minimal), `assistant` (façon Nod/Hermes), `support` (façon persibot), `internal/setup` (commun) |
 | `internal/archtest/` | règles d'import vérifiées par un test |
 
-Le **noyau** (`llm`, `tool`, `agent`, `prompt`, `session`, `turn`, `runner`, `channel`, `trust`, `delegate`, `memory`, `memory/notes`, `skills`, `schedule`, `observe`, `computer`, `mcp`, `event`) n'importe ni fournisseur, ni stockage, ni canal concret : ce sont des choix de l'application, faits dans `kit` ou dans son `main`.
+Le **noyau** (`llm`, `tool`, `agent`, `prompt`, `session`, `turn`, `runner`, `channel`, `trust`, `delegate`, `memory`, `memory/notes`, `memory/markdown`, `skills`, `schedule`, `observe`, `computer`, `mcp`, `event`) n'importe ni fournisseur, ni stockage, ni canal concret : ce sont des choix de l'application, faits dans `kit` ou dans son `main`.
 
 ## 2. Mise en route
 

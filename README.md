@@ -20,7 +20,7 @@ Documentation :
 Prérequis : Go 1.26. Pour un essai réel, un modèle : une clé d'API compatible OpenAI, ou [Ollama](https://ollama.com) en local.
 
 ```sh
-go get github.com/raucheacho/agentkit@v0.3.0
+go get github.com/raucheacho/agentkit@v0.6.0
 make test      # tous les tests, avec -race
 ```
 

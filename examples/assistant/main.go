@@ -10,6 +10,12 @@
 //	AGENTKIT_COMPUTER=docker|local                  # facultatif : son ordinateur
 //	AGENTKIT_FEEDS="https://…/rss https://…/atom"   # facultatif : veille
 //	AGENTKIT_MCP="nom commande arg…"                # facultatif : serveur MCP
+//	AGENTKIT_DREAM_EVERY=2h                         # facultatif : rythme du rêve (mémoire Markdown)
+//
+// La mémoire de l'essentiel est en Markdown dans AGENTKIT_DIR : USER.md et
+// MEMORY.md, à lire et corriger à la main ; SOUL.md, l'identité de
+// l'assistant, n'est écrit que par son propriétaire. Le détail va dans les
+// notes (memory_save).
 //
 // Web : POST /web/messages {"chat_id":"moi","text":"…"}, GET /web/events?chat_id=moi.
 // Administration : /admin/… avec ADMIN_TOKEN (voir kit.Admin).
@@ -35,6 +41,8 @@ import (
 	"github.com/raucheacho/agentkit/llm"
 	"github.com/raucheacho/agentkit/llm/openai"
 	"github.com/raucheacho/agentkit/mcp"
+	"github.com/raucheacho/agentkit/memory"
+	"github.com/raucheacho/agentkit/memory/markdown"
 	"github.com/raucheacho/agentkit/observe"
 	"github.com/raucheacho/agentkit/tool"
 )
@@ -93,16 +101,28 @@ func run(ctx context.Context) error {
 		}
 	}
 
+	// L'essentiel en Markdown, intégré par le rêve ; le détail dans les notes.
+	md, err := markdown.New(markdown.Config{Dir: dir, Provider: provider})
+	if err != nil {
+		return err
+	}
+	every, err := time.ParseDuration(setup.Env("AGENTKIT_DREAM_EVERY", "2h"))
+	if err != nil {
+		return err
+	}
+	go md.Run(ctx, every)
+
 	k, err := kit.New(ctx, kit.Config{
 		Provider: provider, DB: db,
 		Instructions: "Tu es l'assistant personnel de ton propriétaire. Tu es direct, concis et proactif : " +
-			"tu retiens ce qui compte (memory_save), tu planifies les rappels qu'il demande, tu délègues les " +
+			"tu retiens l'essentiel sur ton propriétaire (memory_remember) et le détail utile (memory_save), tu planifies les rappels qu'il demande, tu délègues les " +
 			"recherches longues et tu écris un skill quand tu trouves une bonne méthode.",
 		ContextDir: dir,
 		Channels:   channels,
 		Trust:      kit.Trust{TTL: 24 * time.Hour},
 		// Un seul propriétaire : une mémoire et un historique communs à toutes ses conversations.
-		Memory:     &kit.Memory{Embedder: embedder, Scope: func(tool.Conversation) string { return "owner" }, SharedHistory: true},
+		Memory: &kit.Memory{Embedder: embedder, Scope: func(tool.Conversation) string { return "owner" }, SharedHistory: true,
+			Providers: []memory.Provider{md}},
 		Skills:     &kit.Skills{Writable: filepath.Join(dir, "skills")},
 		Compaction: &agent.Compaction{},
 		Delegate:   &kit.Delegate{Background: true},

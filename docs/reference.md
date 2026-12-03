@@ -151,6 +151,20 @@ La porte.
 
 Chemins `zone/nom` (`CleanPath`, `Area`). Interfaces `Store` et `VectorStore`. Contrat **memory/notes/notestest**.
 
+## memory/markdown — noyau
+`markdown.New(Config)` : mémoire en Markdown pour un agent à **un seul propriétaire** (prompt `USER.md` + `MEMORY.md`, outil `memory_remember`, journal alimenté par la compression), `Remember`, `Dream`, `Run(ctx, every)`, `Pending`. À ajouter à `kit.Memory.Providers`.
+
+| `Config` | Défaut |
+|---|---|
+| `Dir` | obligatoire : `USER.md`, `MEMORY.md`, `journal.md`, `.versions/` |
+| `Provider`, `Model` | modèle du rêve ; sans : pas de rêve, le journal s'accumule |
+| `MaxChars` | 4 000 par fichier (prompt borné, rêve raccourci une fois puis refusé) |
+| `MaxJournalChars` | 40 000 lus par rêve (milieu omis au-delà) |
+| `MaxArchiveChars` | 8 000 par compression recopiée |
+| `KeepVersions` | 30 versions précédentes par fichier |
+
+Rêve : le journal est mis de côté (`journal.processing.md`), le modèle renvoie les deux fichiers complets entre balises ; refusé si un fichier non vide est vidé ou reste trop long ; anciennes versions et journal intégré copiés dans `.versions/`. Échec : rien n'est réécrit, le journal est repris au rêve suivant.
+
 ## skills — noyau
 `skills.Load(dossiers…)` : `List`, `Get`, `Reload`, `Errors`, `Section` (index pour le prompt), `ViewTool` (`skill_view`, sans sortir du dossier du skill), `SaveTool(dossier)` (`skill_save`). `Parse(texte)` lit un `SKILL.md`.
 
