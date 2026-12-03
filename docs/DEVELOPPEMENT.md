@@ -36,6 +36,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 | `schedule/` | planification (every, cron, date) ; `schedule/sqlite`, `schedule/scheduletest` |
 | `observe/` | proactivité : sources, dédoublonnage, regroupement, heures calmes ; `observe/sqlite`, `observe/observetest` |
 | `computer/` | l'ordinateur de l'agent : contrat et outils ; `computer/docker`, `computer/local`, `computer/computertest` |
+| `browser/` | le navigateur de l'agent : contrat et outils ; `browser/chromium` (DevTools sans SDK, lanceurs `Docker` et `Local`) |
 | `mcp/` | client MCP (stdio, HTTP) sans SDK |
 | `event/` | flux d'événements, trace, SSE, compteur de coûts |
 | `kit/` | assemblage complet en un appel, API d'administration |
@@ -43,7 +44,7 @@ agentkit est un framework Go pour construire **n'importe quel agent** — assist
 | `examples/` | `cli` (minimal), `assistant` (façon Nod/Hermes), `support` (façon persibot), `internal/setup` (commun) |
 | `internal/archtest/` | règles d'import vérifiées par un test |
 
-Le **noyau** (`llm`, `tool`, `agent`, `prompt`, `session`, `turn`, `runner`, `channel`, `trust`, `delegate`, `memory`, `memory/notes`, `memory/markdown`, `skills`, `schedule`, `observe`, `computer`, `mcp`, `event`) n'importe ni fournisseur, ni stockage, ni canal concret : ce sont des choix de l'application, faits dans `kit` ou dans son `main`.
+Le **noyau** (`llm`, `tool`, `agent`, `prompt`, `session`, `turn`, `runner`, `channel`, `trust`, `delegate`, `memory`, `memory/notes`, `memory/markdown`, `skills`, `schedule`, `observe`, `computer`, `browser`, `mcp`, `event`) n'importe ni fournisseur, ni stockage, ni canal concret : ce sont des choix de l'application, faits dans `kit` ou dans son `main`.
 
 ## 2. Mise en route
 
@@ -78,6 +79,7 @@ Données locales : `AGENTKIT_DIR` (défaut : un dossier dans le répertoire temp
 |---|---|
 | `make test` | tous les paquets, `-race` ; les tests Docker tournent si un démon Docker répond |
 | `go test -short ./...` | sans les tests Docker (rapide) |
+| `go test ./browser/chromium/` | vrai Chromium : lecture, repères, clic, saisie, isolement des conversations (Chrome local, sauté sans lui) ; conteneur réel et filtrage réseau (Docker) |
 | `go test ./computer/docker/` | conteneur réel : contrat, isolation entre conversations, filtrage réseau, processus restants (construit l'image au premier passage, quelques minutes) |
 | `cd contrib/vectix && go test ./...` | VectixDB (cgo, bibliothèque native) |
 | `go test -count=20 ./paquet/` | débusquer un test instable |
@@ -152,7 +154,8 @@ Le placer dans le `Texts` du paquet (avec sa valeur française par défaut dans 
 
 | Sujet | État |
 |---|---|
-| Navigateur de l'agent | pas encore fait (feuille de route) |
+| Navigateur de l'agent | 1.1 fait (lecture, clic, saisie, conteneur) ; restent les actions qui engagent (1.2), la reprise en main (1.3) et les captures pour les modèles qui voient. Un modèle 8B (`llama3.1:8b`) enchaîne ses gestes sans lire les pages ; `gemma4:e4b`, `gpt-oss-20b` et `gpt-oss-120b` réussissent une recherche en trois gestes |
+| `browser/chromium` | `Local` sans isolation ; avec `Docker`, les sites refusent parfois Chromium sans écran (« HeadlessChrome ») |
 | Petits modèles | un modèle 8B se perd au-delà d'une quinzaine d'outils et peut affirmer avoir fait ce qu'un outil a refusé ; le framework n'exécute rien de tel, mais la réponse peut être fausse |
 | Fournisseurs | seule l'API compatible OpenAI est fournie ; une API différente demande son propre paquet `llm/…` |
 | `computer/local` | **aucune isolation** ; non pris en charge sous Windows au-delà de l'arrêt simple du processus |

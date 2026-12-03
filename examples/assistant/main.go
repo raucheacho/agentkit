@@ -2,12 +2,13 @@
 // d'Hermes. Un seul propriétaire, une mémoire partagée entre toutes ses
 // conversations, des skills qu'il écrit lui-même, des tâches de fond, des
 // rappels qu'il planifie, des flux RSS qu'il surveille, son propre
-// ordinateur et des serveurs MCP.
+// ordinateur, son navigateur et des serveurs MCP.
 //
 //	AGENTKIT_MODEL=llama3.1:8b go run ./examples/assistant
 //	TELEGRAM_TOKEN=… TELEGRAM_OWNER=<votre id>    # facultatif : Telegram
 //	AGENTKIT_EMBED_MODEL=nomic-embed-text           # facultatif : recherche hybride
 //	AGENTKIT_COMPUTER=docker|local                  # facultatif : son ordinateur
+//	AGENTKIT_BROWSER=docker|local                   # facultatif : son navigateur
 //	AGENTKIT_FEEDS="https://…/rss https://…/atom"   # facultatif : veille
 //	AGENTKIT_MCP="nom commande arg…"                # facultatif : serveur MCP
 //	AGENTKIT_DREAM_EVERY=2h                         # facultatif : rythme du rêve (mémoire Markdown)
@@ -30,6 +31,8 @@ import (
 	"time"
 
 	"github.com/raucheacho/agentkit/agent"
+	"github.com/raucheacho/agentkit/browser"
+	"github.com/raucheacho/agentkit/browser/chromium"
 	"github.com/raucheacho/agentkit/channel"
 	"github.com/raucheacho/agentkit/channel/telegram"
 	"github.com/raucheacho/agentkit/channel/web"
@@ -86,6 +89,18 @@ func run(ctx context.Context) error {
 		}
 	}
 
+	var nav browser.Browser
+	switch os.Getenv("AGENTKIT_BROWSER") {
+	case "docker":
+		b := chromium.New(chromium.Config{Launcher: &chromium.Docker{Name: "agentkit-assistant-browser"}})
+		defer b.Close()
+		nav = b
+	case "local":
+		b := chromium.New(chromium.Config{Launcher: &chromium.Local{}})
+		defer b.Close()
+		nav = b
+	}
+
 	var servers []mcp.Config
 	if spec := strings.Fields(os.Getenv("AGENTKIT_MCP")); len(spec) >= 2 {
 		servers = append(servers, mcp.Config{Name: spec[0], Command: spec[1], Args: spec[2:]})
@@ -129,6 +144,7 @@ func run(ctx context.Context) error {
 		Schedule:   &kit.Schedule{AgentTools: true},
 		Observe:    watch,
 		Computer:   ws,
+		Browser:    nav,
 		MCP:        servers,
 		TraceFile:  filepath.Join(dir, "trace.jsonl"),
 		Agent:      func(c *agent.Config) { c.ParseInlineTools = true },

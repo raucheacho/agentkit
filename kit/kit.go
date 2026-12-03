@@ -29,6 +29,7 @@ import (
 	"time"
 
 	"github.com/raucheacho/agentkit/agent"
+	"github.com/raucheacho/agentkit/browser"
 	"github.com/raucheacho/agentkit/channel"
 	channelsql "github.com/raucheacho/agentkit/channel/sqlite"
 	"github.com/raucheacho/agentkit/computer"
@@ -114,6 +115,10 @@ type Config struct {
 	// Computer donne un ordinateur à l'agent (nil : aucun).
 	Computer      computer.Workspace
 	ComputerTools computer.ToolsConfig
+	// Browser donne un navigateur à l'agent (nil : aucun) ; il reste à
+	// l'appelant de le fermer.
+	Browser      browser.Browser
+	BrowserTools browser.ToolsConfig
 	// MCP : serveurs dont les outils sont ajoutés.
 	MCP []mcp.Config
 
@@ -361,6 +366,13 @@ func New(ctx context.Context, cfg Config) (k *Kit, err error) {
 			tc.OnExec = k.Bus.Computer()
 		}
 		if err := k.Tools.Add(computer.Tools(cfg.Computer, tc)...); err != nil {
+			return nil, err
+		}
+	}
+
+	// Navigateur.
+	if cfg.Browser != nil {
+		if err := k.Tools.Add(browser.Tools(cfg.Browser, cfg.BrowserTools)...); err != nil {
 			return nil, err
 		}
 	}

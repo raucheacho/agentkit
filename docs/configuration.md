@@ -87,6 +87,7 @@ L'en-tête `X-Admin-User` nomme la personne qui décide (enregistrée dans `Deci
 | `ADMIN_TOKEN` | assistant, support | tiré au hasard et affiché | jeton de l'administration |
 | `AGENTKIT_EMBED_MODEL` | assistant | — | modèle d'embeddings (recherche hybride) |
 | `AGENTKIT_COMPUTER` | assistant | aucun | `docker` ou `local` |
+| `AGENTKIT_BROWSER` | assistant | aucun | `docker` (recommandé) ou `local` (Chrome de la machine, `AGENTKIT_CHROME`) |
 | `AGENTKIT_FEEDS` | assistant | — | flux RSS/Atom surveillés (séparés par des espaces) |
 | `AGENTKIT_MCP` | assistant | — | serveur MCP : `nom commande arg…` |
 | `TELEGRAM_TOKEN`, `TELEGRAM_OWNER` | assistant | — | Telegram ; identifiant du propriétaire (seul autorisé) |

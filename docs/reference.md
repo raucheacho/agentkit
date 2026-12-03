@@ -217,6 +217,23 @@ Contrat `Workspace` (`Open(ctx, clé)`, `Close`) et `Session` (`Dir`, `Exec`, `R
 
 Contrat **computer/computertest**.
 
+## browser — noyau
+Contrat `Browser` (`Open(ctx, clé)`, `Close`) et `Page` (`Navigate`, `Snapshot`, `Click`, `Type`, `Screenshot`) ; `Snapshot{URL, Title, Text, Truncated}` ; `ErrRef`, `ErrURL` ; `CheckURL`, `Ref`. Un onglet par conversation (`Conversation.Session`, sous-agents compris).
+
+`browser.Tools(b, ToolsConfig)` : `browser_open`, `browser_snapshot`, `browser_click`, `browser_type` ; chacun renvoie la page après le geste (donnée non fiable). Un repère inconnu renvoie aussi la page et ses vrais repères.
+
+| `ToolsConfig` | Défaut |
+|---|---|
+| `ActEffect` (clic, saisie) | `Write` (`Sensitive` : chaque geste validé) |
+
+La page est l'arbre d'accessibilité réduit, un élément par ligne : `- link "Suivant" [@e7]`, `- textbox "Rechercher" = "bougies" [@e3]`, `- heading "Résultats" [niveau 1]`, `- text: …`. Les repères restent les mêmes tant que l'adresse ne change pas.
+
+| Implémentation | Construction | Défauts |
+|---|---|---|
+| **browser/chromium** | `chromium.New(Config{Endpoint, Launcher, MaxPages, IdleTimeout, LoadTimeout, MaxChars, Width, Height})`, `CloseKey` | 4 onglets, 15 min d'inactivité, 30 s de chargement, 20 000 caractères, 1280 × 900 |
+| `chromium.Docker{Name, Image, Network, Memory, Pids, Command}` | lanceur recommandé | `agentkit-browser`, image `agentkit-browser:1` (construite depuis le `Dockerfile` embarqué), réseau `public` (ou `open`), `2g`, 512 processus |
+| `chromium.Local{Path, Args}` | Chrome ou Chromium de la machine (`FindChrome`, `AGENTKIT_CHROME`) | **aucune isolation** |
+
 ## mcp — noyau
 `mcp.Connect(ctx, Config)` : `Toolset`, `Call`, `Infos`, `Instructions`, `Alive`, `Close`.
 

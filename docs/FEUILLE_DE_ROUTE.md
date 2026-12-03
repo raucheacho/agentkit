@@ -31,7 +31,7 @@ Chaque phase a été vérifiée par ses tests (`-race`, désormais aussi en CI),
 
 ## 1. Le navigateur de l'agent — L
 
-### 1.1 Conteneur et pilotage
+### 1.1 Conteneur et pilotage — fait (ADR-030)
 - **Approche** : comme Nod, un conteneur Chromium séparé du workspace (aucun volume ni réseau partagé, racine en lecture seule, Internet public seulement), piloté par le protocole DevTools (CDP) en WebSocket, **sans SDK** (stdlib : `net/http` + une petite implémentation WebSocket). Un paquet `browser` (contrat : `Open`, `Snapshot`, `Click`, `Type`, `Navigate`, `Screenshot`, `Download`) et `browser/chromium`.
 - **Lecture de page** : arbre d'accessibilité en texte avec des références stables (`@e12`), comme agent-browser chez Nod ; captures d'écran pour les modèles qui voient.
 - **Critères** : un navigateur par conversation (et par sous-agent), au plus N à la fois ; une page qui ne répond plus est tuée avec tous ses processus ; le contenu de la page est non fiable.
